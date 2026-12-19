@@ -1,0 +1,33 @@
+@startuml
+title AD2 - Dispense Prescription (partial dispensing and rejection)
+
+skinparam shadowing false
+
+start
+:Open pending prescription;
+if (Reject prescription?) then (yes)
+  :Enter reason;
+  :Status = REJECTED;
+  stop
+else (no)
+endif
+repeat
+  :Enter quantity for each item;
+  backward :Show error message;
+repeat while (Quantities valid and in stock?) is (no) not (yes)
+while (More items?) is (yes)
+  :Reduce stock, add dispensed
+  quantity, create InvoiceItem;
+endwhile (no)
+if (All items fully dispensed?) then (yes)
+  :Status = DISPENSED;
+else (no)
+  :Status = PARTIALLY_DISPENSED;
+endif
+:Add InvoiceItems to the invoice;
+if (Any medicine low on stock?) then (yes)
+  :Show low-stock warning;
+else (no)
+endif
+stop
+@enduml

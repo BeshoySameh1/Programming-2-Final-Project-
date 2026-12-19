@@ -1,0 +1,35 @@
+@startuml
+title ST1 - Appointment Lifecycle (implemented with the State pattern)
+
+skinparam shadowing false
+hide empty description
+
+state "BOOKED\n(BookedState)" as BOOKED
+state "CHECKED_IN\n(CheckedInState)" as CHECKED_IN
+state "IN_PROGRESS\n(InProgressState)" as IN_PROGRESS
+state "COMPLETED\n(CompletedState)" as COMPLETED
+state "CANCELLED\n(CancelledState)" as CANCELLED
+state "NO_SHOW\n(NoShowState)" as NO_SHOW
+
+[*] --> BOOKED : book()\n[doctor working at this time,\nslot free]
+BOOKED --> BOOKED : reschedule(newTime)\n[new slot free and inside working hours]
+BOOKED --> CHECKED_IN : checkIn()\n/ add to queue with token
+BOOKED --> CANCELLED : cancel()
+BOOKED --> NO_SHOW : markNoShow()\n[day has passed]
+CHECKED_IN --> IN_PROGRESS : start()\n/ remove from queue
+CHECKED_IN --> NO_SHOW : markNoShow()\n[missed calls >= 2]
+CHECKED_IN --> CANCELLED : cancel()\n/ remove from queue
+IN_PROGRESS --> COMPLETED : complete()\n/ save record, prescription, invoice
+
+COMPLETED --> [*]
+CANCELLED --> [*]
+NO_SHOW --> [*]
+
+note right of COMPLETED
+  Final states override no actions.
+  e.g. cancel() on a COMPLETED appointment
+  -> AppointmentState.cancel() throws
+  InvalidOperationException
+  "Cannot cancel a COMPLETED appointment"
+end note
+@enduml

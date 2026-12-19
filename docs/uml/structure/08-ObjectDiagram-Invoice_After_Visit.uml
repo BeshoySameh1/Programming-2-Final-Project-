@@ -1,0 +1,97 @@
+@startuml
+title Bonus 3 - Object Diagram: Invoice after consultation, dispensing, discount and one payment
+
+skinparam shadowing false
+
+object "p1 : Patient" as p1 {
+  id = "P-0042"
+  name = "Omar Adel"
+  phone = "01012345678"
+}
+
+object "d1 : Doctor" as d1 {
+  id = "U-0003"
+  name = "Dr. Sara Nabil"
+  specialty = "Cardiology"
+  fee = 400.0
+  slotMinutes = 30
+}
+
+object "cardio : Department" as cardio {
+  id = "D-01"
+  name = "Cardiology"
+}
+
+object "a1 : Appointment" as a1 {
+  id = "A-0012"
+  dateTime = 2026-12-20 10:30
+}
+
+object ":CompletedState" as st
+
+object "rx1 : Prescription" as rx1 {
+  id = "RX-0031"
+  status = DISPENSED
+}
+
+object "item1 : PrescriptionItem" as item1 {
+  dosage = "500 mg"
+  frequency = "3 times a day"
+  days = 5
+  quantity = 2
+  dispensed = 2
+}
+
+object "amox : Medicine" as amox {
+  id = "M-0005"
+  name = "Amoxicillin"
+  price = 75.0
+  stock = 38
+  minStock = 10
+}
+
+object "inv1 : Invoice" as inv1 {
+  id = "INV-0020"
+  discountPercent = 10.0
+  discountValue = 0.0
+}
+
+object "fee : InvoiceItem" as fee {
+  description = "Consultation"
+  amount = 400.0
+}
+
+object "med : InvoiceItem" as med {
+  description = "Amoxicillin x 2"
+  amount = 150.0
+}
+
+object "pay1 : Payment" as pay1 {
+  amount = 300.0
+  method = "Cash"
+}
+
+object "disc : PercentageDiscount" as disc {
+  percent = 10.0
+}
+
+a1 --> p1 : patient
+a1 --> d1 : doctor
+d1 --> cardio : department
+a1 *-- st : state
+rx1 --> a1 : appointment
+rx1 *-- item1 : items
+item1 --> amox : medicine
+inv1 --> a1 : appointment
+inv1 *-- fee : items
+inv1 *-- med : items
+inv1 *-- pay1 : payments
+disc --> inv1 : billable
+
+note right of disc
+  Created inside inv1.getTotal():
+  inv1.getAmount() = 400 + 150 = 550
+  disc.getAmount() = 550 * 0.90 = 495
+  balance = 495 - 300 = 195 -> PARTIALLY_PAID
+end note
+@enduml

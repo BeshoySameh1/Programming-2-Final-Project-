@@ -1,0 +1,60 @@
+@startuml
+title Bonus 1 - Package Diagram
+
+set separator none
+skinparam shadowing false
+skinparam packageStyle folder
+
+package "hospital" as MAIN {
+  class Main
+}
+
+package "hospital.gui" as GUI {
+  class "LoginFrame, MainFrame,\nPatientPanel, AppointmentPanel,\nQueuePanel, ConsultationPanel,\nPharmacyPanel, BillingPanel,\nUserPanel, ReportPanel" as Panels
+}
+
+package "hospital.facade" as FACADE {
+  class HospitalFacade
+}
+
+package "hospital.manager" as MANAGER {
+  class "UserManager, PatientManager,\nDoctorManager, AppointmentManager,\nQueueManager, RecordManager,\nPharmacyManager, BillingManager,\nQueueObserver, QueueStrategy,\nFifoStrategy, PriorityStrategy" as Managers
+}
+
+package "hospital.model" as MODEL {
+  class "Person, Patient, User + 5 roles,\nUserFactory, Department,\nAppointment, QueueEntry,\nMedicalRecord, Prescription,\nPrescriptionItem, PrescriptionBuilder,\nMedicine, Billable, Invoice,\nInvoiceItem, Payment, DiscountDecorator,\nPercentageDiscount, FixedDiscount, enums" as Models
+}
+
+package "hospital.model.state" as STATE {
+  class "AppointmentState + 6 states" as States
+}
+
+package "hospital.data" as DATA {
+  class "FileManager<T>, HospitalData" as Files
+}
+
+package "hospital.exception" as EXC {
+  class "HospitalException,\nValidationException,\nNotFoundException,\nInvalidOperationException,\nAccessDeniedException,\nOutOfStockException,\nDataException" as Exceptions
+}
+
+hide members
+hide circle
+
+MAIN ..> GUI : <<use>>
+MAIN ..> DATA : <<use>>
+GUI ..> FACADE : <<use>>
+GUI ..> MANAGER : <<use>>
+FACADE ..> MANAGER : <<use>>
+MANAGER ..> MODEL : <<use>>
+MANAGER ..> EXC : <<use>>
+MODEL ..> STATE : <<use>>
+STATE ..> EXC : <<use>>
+DATA ..> MODEL : <<use>>
+DATA ..> EXC : <<use>>
+
+note right of GUI
+  Only the GUI package uses Swing.
+  Managers and model never use GUI classes,
+  so the logic works without the screens.
+end note
+@enduml

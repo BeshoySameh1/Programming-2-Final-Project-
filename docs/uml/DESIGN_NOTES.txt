@@ -1,0 +1,140 @@
+Smart Hospital Management System - UML and Design Notes
+======================================================
+
+Files:
+  uml/structure/*.uml            PlantUML text of every diagram
+  uml/Hospital-All-Diagrams.drawio   all diagrams, one page each (open in draw.io)
+  uml/pdf/                       one PDF per diagram + All-UML-Diagrams.pdf
+
+
+Diagrams
+--------
+Required:
+  01-UseCaseDiagram              5 actors (+ Staff User), use cases, include / extend
+  02-ClassDiagram-1-Model        model + state packages (all model classes)
+  02-ClassDiagram-2-Managers     manager + facade packages, with the model classes
+                                 they use shown by name only
+                                 Together: inheritance, interfaces, association,
+                                 aggregation, composition, multiplicities and
+                                 dependencies. Every attribute that holds another
+                                 class is drawn as a line.
+  03-SequenceDiagram-1..7        login, create user, book appointment,
+                                 check in + call next, complete consultation,
+                                 dispense prescription, discount + payment
+  04-ActivityDiagram-1..2        patient visit (swimlanes), dispense prescription
+  05-StateDiagram-1..3           appointment, prescription, invoice
+
+Bonus:
+  06-PackageDiagram              packages and who uses who
+  07-CommunicationDiagram        doctor calls next patient
+  08-ObjectDiagram               one invoice after a full visit
+
+
+Class structure (simple)
+------------------------
+  model     the data classes (Patient, Doctor, Appointment, Invoice ...)
+  manager   one Manager per topic. Each one keeps a List of its objects and
+            has the add / find / update methods and the rules.
+  facade    HospitalFacade for the actions that need many managers
+  data      FileManager<T> saves and loads one HospitalData object
+            (HospitalData has all the lists)
+  gui       Swing frames and panels, they only call managers / facade
+
+The class diagram does not show the GUI, the data package and the exceptions
+(they are in the package diagram) and does not show getters, setters and
+constructors.
+
+
+Design Patterns (7)
+-------------------
+Required 5 = 1 creational + 2 structural + 2 behavioral:
+
+  Factory Method (creational)
+    Classes: UserFactory.createUser(role, ...) -> Admin, Receptionist,
+             Doctor, Pharmacist, Accountant
+    Why: one place decides which User subclass to create from the role.
+
+  Facade (structural)
+    Classes: HospitalFacade
+    Why: check in, complete consultation and dispense use 2-4 managers each.
+         The GUI calls one method instead.
+
+  Decorator (structural)
+    Classes: Billable, Invoice, DiscountDecorator, PercentageDiscount,
+             FixedDiscount
+    Why: a discount wraps the invoice and changes getAmount().
+         A new discount type = one new class, Invoice does not change.
+
+  Observer (behavioral)
+    Classes: QueueManager (subject), QueueObserver (QueuePanel implements it)
+    Why: many screens show the same queue. When the queue changes,
+         QueueManager calls queueUpdated() on every observer.
+
+  Strategy (behavioral)
+    Classes: QueueStrategy, FifoStrategy, PriorityStrategy
+    Why: the rule for who is called next can change without changing
+         QueueManager.
+
+Bonus 2 (no Singleton):
+
+  Builder (creational)
+    Classes: PrescriptionBuilder -> Prescription
+    Why: the doctor adds medicine items one by one, then build() checks
+         there is at least one item and creates the prescription.
+
+  State (behavioral)
+    Classes: AppointmentState + BookedState, CheckedInState, InProgressState,
+             CompletedState, CancelledState, NoShowState
+    Why: what an appointment can do depends on its status. Each state only
+         overrides the allowed actions, the base class throws
+         InvalidOperationException for the rest (e.g. cancel a completed one).
+
+
+SOLID examples
+--------------
+  S  Each manager has one job (PatientManager only patients, BillingManager
+     only invoices). GUI panels do not contain the rules.
+  O  New discount = new DiscountDecorator subclass. New queue rule = new
+     QueueStrategy class.
+  L  Any User, AppointmentState, QueueStrategy or Billable subclass can be used
+     where its parent type is expected.
+  I  Small interfaces: QueueObserver (1 method), QueueStrategy (1), Billable (2).
+  D  QueueManager uses the QueueStrategy and QueueObserver interfaces,
+     not the real classes.
+
+
+Main rules
+----------
+  Patient     name not empty, phone 11 digits (01xxxxxxxxx), date of birth
+              not in the future, no duplicate (same name + phone)
+  Booking     time in the future, inside doctor working hours, slot not taken
+  Queue       EMERGENCY > URGENT > NORMAL, age >= 65 is at least URGENT,
+              2 missed calls -> NO_SHOW
+  Dispense    quantity >= 0, <= remaining, <= stock,
+              check all items first, then change the stock
+  Payment     0 < amount <= balance, no payments on a PAID invoice
+  Discount    percent between 0 and 100, only while the invoice is UNPAID
+
+
+Exceptions (package hospital.exception)
+---------------------------------------
+  HospitalException (base)
+    ValidationException          wrong value (amount, percent ...)
+    NotFoundException            ID does not exist
+    InvalidOperationException    action not allowed now (state, slot taken)
+    AccessDeniedException        role cannot open this screen
+    OutOfStockException          not enough medicine
+    DataException                file cannot be read or written
+
+  The GUI checks simple things first (empty fields, numbers) with if and shows
+  a message. Exceptions are only for rule breaks inside the managers, the panels
+  catch them and show the message. Wrong login is not an exception,
+  login() returns null.
+
+
+Data
+----
+  Everything is saved in one file, data/hospital.dat, by
+  FileManager<HospitalData> (Java serialization), so object links
+  (appointment -> patient) stay correct after loading.
+  First run creates sample data: admin / admin123, departments and medicines.

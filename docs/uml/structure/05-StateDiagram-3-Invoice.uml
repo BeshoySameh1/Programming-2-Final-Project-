@@ -1,0 +1,31 @@
+@startuml
+title ST3 - Invoice Lifecycle
+
+skinparam shadowing false
+hide empty description
+
+[*] --> UNPAID : createInvoice()\nor addItems()
+UNPAID --> UNPAID : addItem() / applyDiscount()
+UNPAID --> PARTIALLY_PAID : addPayment(amount)\n[0 < amount < balance]
+UNPAID --> PAID : addPayment(amount)\n[amount = balance]
+PARTIALLY_PAID --> PARTIALLY_PAID : addPayment(amount)\n[0 < amount < balance]
+PARTIALLY_PAID --> PARTIALLY_PAID : addItem()
+PARTIALLY_PAID --> PAID : addPayment(amount)\n[amount = balance]
+PAID --> [*]
+
+note right of PAID
+  A PAID invoice is closed:
+  no new charges, discounts or payments.
+  Discounts are allowed only while UNPAID
+  (so the balance can never become negative).
+  New medicine items go to a new invoice.
+end note
+
+note bottom of UNPAID
+  amount <= 0 or amount > balance
+  -> ValidationException, status does not change.
+  Status is calculated in getStatus():
+  paid = 0 -> UNPAID, balance = 0 -> PAID,
+  else PARTIALLY_PAID
+end note
+@enduml

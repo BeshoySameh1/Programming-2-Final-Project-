@@ -1,0 +1,34 @@
+@startuml
+title SD3 - Book Appointment
+
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+
+actor Receptionist as R
+participant ":AppointmentPanel" as Panel
+participant ":AppointmentManager" as AM
+participant "doctor :\nDoctor" as Doc
+participant "a :\nAppointment" as A
+
+R -> Panel : choose patient, doctor and date
+Panel -> AM ++ : getFreeSlots(doctor, date)
+AM -> Doc ++ : isWorkingAt(time) for each slot
+Doc --> AM -- : true / false
+AM --> Panel -- : free times
+R -> Panel : choose a time, click Book
+Panel -> AM ++ : book(patient, doctor, time)
+alt doctor not working at this time or slot already taken
+  AM --> Panel : throw InvalidOperationException
+  Panel -> R : show error message
+else slot is free
+  AM -> A ** : new Appointment(id, patient, doctor, time)
+  note right of A
+    starts in BookedState
+  end note
+  AM -> AM : appointments.add(a)
+  AM --> Panel : a
+  Panel -> R : "Appointment booked"
+end
+deactivate AM
+@enduml

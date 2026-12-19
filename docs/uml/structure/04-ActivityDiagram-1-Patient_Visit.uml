@@ -1,0 +1,61 @@
+@startuml
+title AD1 - Patient Visit (from booking to payment)
+
+skinparam shadowing false
+
+|Receptionist|
+start
+:Search patient;
+if (Patient found?) then (no)
+  :Register new patient;
+else (yes)
+endif
+repeat
+  :Choose doctor and free time slot;
+repeat while (Slot valid?) is (no) not (yes)
+:Book appointment (BOOKED);
+:Check in patient and give token
+(CHECKED_IN);
+
+|Doctor|
+repeat
+  :Call next patient
+  (queue strategy);
+  if (Patient responds?) then (yes)
+    break
+  else (no)
+  endif
+  :Mark no response;
+  if (Missed calls >= 2?) then (yes)
+    :Mark NO_SHOW;
+    stop
+  else (no)
+  endif
+repeat while (call again)
+:Start consultation (IN_PROGRESS);
+:Record symptoms, vitals
+and diagnosis;
+:Write prescription (Builder);
+:Complete consultation
+(COMPLETED, invoice created);
+
+|Pharmacist|
+if (Can dispense?) then (yes)
+  :Dispense full or partial
+  and add items to invoice;
+else (no)
+  :Reject prescription
+  with reason;
+endif
+
+|Accountant|
+:Apply discount if allowed
+(Decorator);
+:Record payment;
+if (Balance = 0?) then (yes)
+  :Invoice PAID;
+else (no)
+  :Invoice PARTIALLY_PAID;
+endif
+stop
+@enduml

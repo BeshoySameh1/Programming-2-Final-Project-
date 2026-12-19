@@ -1,0 +1,46 @@
+@startuml
+title SD5 - Complete Consultation (Builder, Facade)
+
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+
+actor Doctor as D
+participant ":ConsultationPanel" as CP
+participant ":PrescriptionBuilder" as B
+participant ":HospitalFacade" as F
+participant "a :\nAppointment" as A
+participant ":RecordManager" as RM
+participant ":BillingManager" as BM
+
+D -> CP : enter symptoms, vitals, diagnosis and medicines
+CP -> CP ++ : onComplete()
+alt diagnosis is empty or a value is invalid
+  CP -> D : show validation message
+else data is valid
+  CP -> B ** : new PrescriptionBuilder()
+  loop for each medicine
+    CP -> B : addItem(new PrescriptionItem(...))
+  end
+  CP -> F ++ : completeConsultation(appointmentId, record, builder)
+  F -> A ++ : complete()
+  note right
+    InProgressState -> CompletedState.
+    Any other state throws
+    InvalidOperationException.
+  end note
+  A --> F --
+  F -> RM ++ : addRecord(record)
+  RM --> F --
+  F -> B ++ : setAppointment(a).build()
+  B --> F -- : prescription
+  F -> RM ++ : addPrescription(prescription)
+  RM --> F --
+  F -> BM ++ : createInvoice(a)
+  BM -> BM : add consultation fee as InvoiceItem
+  BM --> F -- : invoice
+  F --> CP -- : invoice
+  CP -> D : "Consultation completed"
+end
+deactivate CP
+@enduml

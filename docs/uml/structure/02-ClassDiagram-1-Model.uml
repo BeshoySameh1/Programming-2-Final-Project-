@@ -1,0 +1,315 @@
+@startuml
+title Class Diagram 1 - Model Classes (Factory Method, Builder, Decorator, State)
+
+set separator none
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+hide empty members
+
+package "hospital.model" {
+
+  abstract class Person {
+    - id : String
+    - name : String
+    - phone : String
+  }
+
+  class Patient {
+    - address : String
+    - dateOfBirth : LocalDate
+    - emergencyContact : String
+    + getAge() : int
+  }
+
+  abstract class User {
+    - username : String
+    - password : String
+    - active : boolean
+    + checkPassword(password : String) : boolean
+    + canAccess(screen : String) : boolean
+    + {abstract} getRole() : Role
+    + {abstract} getScreens() : List<String>
+  }
+
+  class Admin {
+    + getRole() : Role
+    + getScreens() : List<String>
+  }
+
+  class Receptionist {
+    + getRole() : Role
+    + getScreens() : List<String>
+  }
+
+  class Doctor {
+    - specialty : String
+    - department : Department
+    - fee : double
+    - startTime : LocalTime
+    - endTime : LocalTime
+    - slotMinutes : int
+    + isWorkingAt(time : LocalDateTime) : boolean
+    + getRole() : Role
+    + getScreens() : List<String>
+  }
+
+  class Pharmacist {
+    + getRole() : Role
+    + getScreens() : List<String>
+  }
+
+  class Accountant {
+    + getRole() : Role
+    + getScreens() : List<String>
+  }
+
+  class Department {
+    - id : String
+    - name : String
+  }
+
+  class UserFactory <<Factory Method>> {
+    + {static} createUser(role : Role, id : String, name : String, username : String, password : String) : User
+  }
+
+  enum Role {
+    ADMIN
+    RECEPTIONIST
+    DOCTOR
+    PHARMACIST
+    ACCOUNTANT
+  }
+
+  class Appointment {
+    - id : String
+    - patient : Patient
+    - doctor : Doctor
+    - dateTime : LocalDateTime
+    - state : AppointmentState
+    + checkIn() : void
+    + start() : void
+    + complete() : void
+    + cancel() : void
+    + markNoShow() : void
+    + getStatus() : String
+    + setState(state : AppointmentState) : void
+  }
+
+  class QueueEntry {
+    - token : int
+    - appointment : Appointment
+    - priority : Priority
+    - checkInTime : LocalDateTime
+    - missedCalls : int
+  }
+
+  enum Priority {
+    NORMAL
+    URGENT
+    EMERGENCY
+  }
+
+  class MedicalRecord {
+    - id : String
+    - appointment : Appointment
+    - symptoms : String
+    - temperature : double
+    - bloodPressure : String
+    - diagnosis : String
+    - notes : String
+    - tests : List<String>
+  }
+
+  class Prescription {
+    - id : String
+    - appointment : Appointment
+    - items : List<PrescriptionItem>
+    - status : PrescriptionStatus
+    - rejectReason : String
+    + updateStatus() : void
+    + reject(reason : String) : void
+  }
+
+  class PrescriptionItem {
+    - medicine : Medicine
+    - dosage : String
+    - frequency : String
+    - days : int
+    - quantity : int
+    - dispensed : int
+    + getRemaining() : int
+  }
+
+  class PrescriptionBuilder <<Builder>> {
+    - id : String
+    - appointment : Appointment
+    - items : List<PrescriptionItem>
+    + setId(id : String) : PrescriptionBuilder
+    + setAppointment(a : Appointment) : PrescriptionBuilder
+    + addItem(item : PrescriptionItem) : PrescriptionBuilder
+    + build() : Prescription
+  }
+
+  enum PrescriptionStatus {
+    PENDING
+    PARTIALLY_DISPENSED
+    DISPENSED
+    REJECTED
+  }
+
+  class Medicine {
+    - id : String
+    - name : String
+    - price : double
+    - stock : int
+    - minStock : int
+    + isLowStock() : boolean
+    + removeStock(quantity : int) : void
+    + addStock(quantity : int) : void
+  }
+
+  interface Billable {
+    + getAmount() : double
+    + getDescription() : String
+  }
+
+  class Invoice {
+    - id : String
+    - appointment : Appointment
+    - items : List<InvoiceItem>
+    - payments : List<Payment>
+    - discountPercent : double
+    - discountValue : double
+    + addItem(item : InvoiceItem) : void
+    + addPayment(payment : Payment) : void
+    + getAmount() : double
+    + getDescription() : String
+    + getTotal() : double
+    + getBalance() : double
+    + getStatus() : InvoiceStatus
+  }
+
+  class InvoiceItem {
+    - description : String
+    - amount : double
+  }
+
+  class Payment {
+    - amount : double
+    - date : LocalDateTime
+    - method : String
+  }
+
+  enum InvoiceStatus {
+    UNPAID
+    PARTIALLY_PAID
+    PAID
+  }
+
+  abstract class DiscountDecorator <<Decorator>> {
+    # billable : Billable
+    + getDescription() : String
+  }
+
+  class PercentageDiscount {
+    - percent : double
+    + getAmount() : double
+  }
+
+  class FixedDiscount {
+    - value : double
+    + getAmount() : double
+  }
+}
+
+package "hospital.model.state" <<State>> {
+
+  abstract class AppointmentState {
+    + checkIn(a : Appointment) : void
+    + start(a : Appointment) : void
+    + complete(a : Appointment) : void
+    + cancel(a : Appointment) : void
+    + markNoShow(a : Appointment) : void
+    + {abstract} getName() : String
+  }
+
+  class BookedState {
+    + checkIn(a : Appointment) : void
+    + cancel(a : Appointment) : void
+    + markNoShow(a : Appointment) : void
+    + getName() : String
+  }
+
+  class CheckedInState {
+    + start(a : Appointment) : void
+    + cancel(a : Appointment) : void
+    + markNoShow(a : Appointment) : void
+    + getName() : String
+  }
+
+  class InProgressState {
+    + complete(a : Appointment) : void
+    + getName() : String
+  }
+
+  class CompletedState {
+    + getName() : String
+  }
+
+  class CancelledState {
+    + getName() : String
+  }
+
+  class NoShowState {
+    + getName() : String
+  }
+}
+
+' ---------------- relationships ----------------
+Person <|-- Patient
+Person <|-- User
+User <|-- Admin
+User <|-- Receptionist
+User <|-- Doctor
+User <|-- Pharmacist
+User <|-- Accountant
+User ..> Role
+Doctor "0..*" --> "1" Department : works in
+UserFactory ..> User : <<create>>
+Appointment "0..*" --> "1" Patient
+Appointment "0..*" --> "1" Doctor
+Appointment "1" *-- "1" AppointmentState : state
+QueueEntry "0..1" --> "1" Appointment
+QueueEntry --> Priority
+MedicalRecord "0..1" --> "1" Appointment
+Prescription "0..*" --> "1" Appointment
+Prescription "1" *-- "1..*" PrescriptionItem
+Prescription --> PrescriptionStatus
+PrescriptionItem "0..*" --> "1" Medicine
+PrescriptionBuilder ..> Prescription : <<create>>
+PrescriptionBuilder "0..*" --> "1" Appointment
+PrescriptionBuilder "1" o-- "0..*" PrescriptionItem
+Billable <|.. Invoice
+Billable <|.. DiscountDecorator
+DiscountDecorator <|-- PercentageDiscount
+DiscountDecorator <|-- FixedDiscount
+DiscountDecorator "0..*" o-- "1" Billable : wraps
+Invoice "0..*" --> "1" Appointment
+Invoice "1" *-- "1..*" InvoiceItem
+Invoice "1" *-- "0..*" Payment
+Invoice ..> InvoiceStatus
+Invoice ..> PercentageDiscount : <<create>>
+Invoice ..> FixedDiscount : <<create>>
+AppointmentState <|-- BookedState
+AppointmentState <|-- CheckedInState
+AppointmentState <|-- InProgressState
+AppointmentState <|-- CompletedState
+AppointmentState <|-- CancelledState
+AppointmentState <|-- NoShowState
+
+note right of Person
+  Managers and HospitalFacade are in Class Diagram 2.
+  Getters, setters and constructors are not shown.
+end note
+@enduml

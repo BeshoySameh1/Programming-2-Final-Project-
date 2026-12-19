@@ -1,0 +1,25 @@
+@startuml
+title Bonus 2 - Communication Diagram: Doctor Calls the Next Patient (Observer + Strategy)
+
+skinparam shadowing false
+
+actor Doctor as D
+rectangle "doctorQueue : QueuePanel" as DP
+rectangle ":QueueManager" as QM
+rectangle ":PriorityStrategy" as ST
+rectangle "entry : QueueEntry" as E
+rectangle "receptionQueue : QueuePanel" as RP
+
+D --> DP : "1: click Call Next →"
+DP --> QM : "2: callNext(doctor) →\n← 2.3.2: queueUpdated()"
+QM --> ST : "2.1: pickNext(waiting) →"
+QM --> E : "2.2: remove from queue →"
+QM --> QM : "2.3: notifyObservers()"
+QM --> RP : "2.3.1: queueUpdated() ↓"
+
+note bottom of QM
+  2.3 loops over every QueueObserver.
+  QueueManager only knows the QueueObserver
+  interface, not the panel classes.
+end note
+@enduml

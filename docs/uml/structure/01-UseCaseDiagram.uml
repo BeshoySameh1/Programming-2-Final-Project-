@@ -1,0 +1,125 @@
+@startuml
+title Smart Hospital Management System - Use Case Diagram
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Staff User" as Staff
+actor Administrator as Admin
+actor Receptionist as Recep
+actor Doctor as Doc
+actor Pharmacist as Pharm
+actor Accountant as Acc
+
+Staff <|-- Admin
+Staff <|-- Recep
+Staff <|-- Doc
+Staff <|-- Pharm
+Staff <|-- Acc
+
+rectangle "Smart Hospital Management System" {
+
+  usecase "Log In" as UC_Login
+  usecase "Log Out" as UC_Logout
+  usecase "View Dashboard" as UC_Dash
+
+  package "Administration" {
+    usecase "Manage Users\n(create / deactivate)" as UC_Users
+    usecase "Manage Departments" as UC_Depts
+    usecase "Manage Doctors" as UC_Doctors
+    usecase "Set Doctor Schedule\nand Fee" as UC_Schedule
+    usecase "Configure Queue Rule\n(FIFO / Priority)" as UC_Config
+    usecase "View Reports" as UC_Reports
+  }
+
+  package "Reception" {
+    usecase "Register Patient" as UC_Register
+    usecase "Update Patient" as UC_UpdatePatient
+    usecase "Search Patients" as UC_Search
+    usecase "Book Appointment" as UC_Book
+    usecase "Check Doctor\nAvailability" as UC_Avail
+    usecase "Reschedule Appointment" as UC_Resched
+    usecase "Cancel Appointment" as UC_Cancel
+    usecase "Check In Patient" as UC_CheckIn
+    usecase "Assign Queue Token" as UC_Token
+  }
+
+  package "Consultation" {
+    usecase "View Own Schedule" as UC_MySchedule
+    usecase "Call Next Patient" as UC_CallNext
+    usecase "Mark No Response" as UC_NoResp
+    usecase "View Medical History" as UC_History
+    usecase "Complete Consultation" as UC_Consult
+    usecase "Record Diagnosis\nand Vital Signs" as UC_Diag
+    usecase "Request Medical Test" as UC_Test
+    usecase "Write Prescription" as UC_Prescribe
+  }
+
+  package "Pharmacy" {
+    usecase "View Pending\nPrescriptions" as UC_Pending
+    usecase "Dispense Medication" as UC_Dispense
+    usecase "Check Stock" as UC_Stock
+    usecase "Reject Prescription" as UC_Reject
+    usecase "Manage Inventory\n(add stock)" as UC_Inventory
+  }
+
+  package "Billing" {
+    usecase "Generate Invoice" as UC_Invoice
+    usecase "Apply Discount" as UC_Discount
+    usecase "Record Payment" as UC_Pay
+    usecase "View Unpaid Balances" as UC_Unpaid
+    usecase "View Billing Reports" as UC_BillReport
+  }
+}
+
+' common
+Staff --> UC_Login
+Staff --> UC_Logout
+Staff --> UC_Dash
+
+' administrator
+Admin --> UC_Users
+Admin --> UC_Depts
+Admin --> UC_Doctors
+Admin --> UC_Config
+Admin --> UC_Reports
+UC_Doctors <.. UC_Schedule : <<extend>>
+
+' receptionist
+Recep --> UC_Register
+Recep --> UC_UpdatePatient
+Recep --> UC_Search
+Recep --> UC_Book
+Recep --> UC_Resched
+Recep --> UC_Cancel
+Recep --> UC_CheckIn
+UC_Book ..> UC_Avail : <<include>>
+UC_Resched ..> UC_Avail : <<include>>
+UC_CheckIn ..> UC_Token : <<include>>
+
+' doctor
+Doc --> UC_MySchedule
+Doc --> UC_CallNext
+Doc --> UC_History
+Doc --> UC_Consult
+UC_CallNext <.. UC_NoResp : <<extend>>
+UC_Consult ..> UC_Diag : <<include>>
+UC_Consult ..> UC_Invoice : <<include>>
+UC_Consult <.. UC_Test : <<extend>>
+UC_Consult <.. UC_Prescribe : <<extend>>
+
+' pharmacist
+Pharm --> UC_Pending
+Pharm --> UC_Dispense
+Pharm --> UC_Reject
+Pharm --> UC_Inventory
+UC_Dispense ..> UC_Stock : <<include>>
+
+' accountant
+Acc --> UC_Invoice
+Acc --> UC_Pay
+Acc --> UC_Unpaid
+Acc --> UC_BillReport
+UC_Pay <.. UC_Discount : <<extend>>
+@enduml

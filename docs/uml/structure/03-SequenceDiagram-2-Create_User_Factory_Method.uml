@@ -1,0 +1,32 @@
+@startuml
+title SD2 - Admin Creates a Staff Account (Factory Method)
+
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+
+actor Admin
+participant ":UserPanel" as Panel
+participant ":UserManager" as UM
+participant UserFactory
+participant "user :\nDoctor" as Doc
+
+Admin -> Panel : fill form (role, name, username, password), click Save
+Panel -> Panel ++ : onSave()
+alt a field is empty or username already used
+  Panel -> Admin : show validation message
+else data is valid
+  Panel -> UM ++ : createUser(DOCTOR, id, name, username, password)
+  UM -> UserFactory ++ : createUser(DOCTOR, id, name, username, password)
+  note right
+    Factory Method: the role decides
+    which subclass is created.
+  end note
+  UserFactory -> Doc ** : new Doctor(...)
+  UserFactory --> UM -- : user
+  UM -> UM : users.add(user)
+  UM --> Panel -- : user
+  Panel -> Admin : "User created"
+end
+deactivate Panel
+@enduml

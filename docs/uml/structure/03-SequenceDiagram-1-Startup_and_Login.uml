@@ -1,0 +1,54 @@
+@startuml
+title SD1 - Startup and Login
+
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+
+actor "Staff User" as U
+participant Main
+participant ":FileManager" as FM
+participant ":LoginFrame" as Login
+participant ":UserManager" as UM
+participant "user :\nReceptionist" as Rec
+participant ":MainFrame" as MainF
+
+== Startup ==
+Main -> FM ++ : load()
+alt hospital.dat exists
+  FM -> FM : read HospitalData from file
+else first run or file cannot be read
+  FM -> FM : create sample data (admin user, departments)
+end
+FM --> Main -- : HospitalData
+Main -> Main : create managers and HospitalFacade
+Main -> Login ** : new LoginFrame(userManager)
+
+== Login ==
+U -> Login : enter username and password, click Login
+Login -> Login ++ : onLogin()
+alt a field is empty
+  Login -> U : "Please enter username and password"
+else fields filled
+  Login -> UM ++ : login(username, password)
+  UM -> Rec ++ : checkPassword(password)
+  Rec --> UM -- : true / false
+  alt user found, password correct and active
+    UM -> UM : currentUser = user
+    UM --> Login : user
+    Login -> MainF ** : new MainFrame(user)
+    MainF -> Rec ++ : getScreens()
+    note right
+      Polymorphism: each User subclass
+      returns its own screens.
+    end note
+    Rec --> MainF -- : screens
+    MainF -> MainF : show one button per screen
+  else wrong data or inactive user
+    UM --> Login : null
+    Login -> U : "Invalid username or password"
+  end
+  deactivate UM
+end
+deactivate Login
+@enduml

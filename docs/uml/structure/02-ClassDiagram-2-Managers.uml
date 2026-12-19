@@ -1,0 +1,161 @@
+@startuml
+title Class Diagram 2 - Managers and Facade (Facade, Observer, Strategy)
+
+set separator none
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+hide empty members
+
+package "hospital.manager" {
+
+  class UserManager {
+    - users : List<User>
+    - currentUser : User
+    + login(username : String, password : String) : User
+    + logout() : void
+    + checkAccess(screen : String) : void
+    + createUser(role : Role, id : String, name : String, username : String, password : String) : User
+  }
+
+  class PatientManager {
+    - patients : List<Patient>
+    + addPatient(p : Patient) : void
+    + updatePatient(p : Patient) : void
+    + findById(id : String) : Patient
+    + search(text : String) : List<Patient>
+  }
+
+  class DoctorManager {
+    - doctors : List<Doctor>
+    - departments : List<Department>
+    + findDoctor(id : String) : Doctor
+    + updateDoctor(d : Doctor) : void
+    + addDepartment(name : String) : void
+  }
+
+  class AppointmentManager {
+    - appointments : List<Appointment>
+    + book(patient : Patient, doctor : Doctor, time : LocalDateTime) : Appointment
+    + cancel(id : String) : void
+    + reschedule(id : String, time : LocalDateTime) : void
+    + getFreeSlots(doctor : Doctor, date : LocalDate) : List<LocalTime>
+    + findById(id : String) : Appointment
+  }
+
+  class QueueManager <<Subject>> {
+    - queue : List<QueueEntry>
+    - observers : List<QueueObserver>
+    - strategy : QueueStrategy
+    + addToQueue(a : Appointment, p : Priority) : QueueEntry
+    + callNext(doctor : Doctor) : QueueEntry
+    + noResponse(entry : QueueEntry) : void
+    + remove(entry : QueueEntry) : void
+    + setStrategy(s : QueueStrategy) : void
+    + addObserver(o : QueueObserver) : void
+    - notifyObservers() : void
+  }
+
+  interface QueueObserver <<Observer>> {
+    + queueUpdated() : void
+  }
+
+  interface QueueStrategy <<Strategy>> {
+    + pickNext(waiting : List<QueueEntry>) : QueueEntry
+  }
+
+  class FifoStrategy {
+    + pickNext(waiting : List<QueueEntry>) : QueueEntry
+  }
+
+  class PriorityStrategy {
+    + pickNext(waiting : List<QueueEntry>) : QueueEntry
+  }
+
+  class RecordManager {
+    - records : List<MedicalRecord>
+    - prescriptions : List<Prescription>
+    + addRecord(r : MedicalRecord) : void
+    + addPrescription(p : Prescription) : void
+    + getHistory(patient : Patient) : List<MedicalRecord>
+    + getPending() : List<Prescription>
+  }
+
+  class PharmacyManager {
+    - medicines : List<Medicine>
+    + addStock(id : String, quantity : int) : void
+    + getLowStock() : List<Medicine>
+    + dispense(p : Prescription, quantities : int[]) : List<InvoiceItem>
+  }
+
+  class BillingManager {
+    - invoices : List<Invoice>
+    + createInvoice(a : Appointment) : Invoice
+    + addItems(a : Appointment, items : List<InvoiceItem>) : Invoice
+    + applyDiscount(invoice : Invoice, percent : double) : void
+    + recordPayment(invoice : Invoice, amount : double, method : String) : void
+    + getRevenue(from : LocalDate, to : LocalDate) : double
+  }
+}
+
+package "hospital.facade" {
+  class HospitalFacade <<Facade>> {
+    - appointments : AppointmentManager
+    - queue : QueueManager
+    - records : RecordManager
+    - pharmacy : PharmacyManager
+    - billing : BillingManager
+    + checkIn(appointmentId : String, p : Priority) : void
+    + completeConsultation(appointmentId : String, r : MedicalRecord, b : PrescriptionBuilder) : Invoice
+    + dispense(prescriptionId : String, quantities : int[]) : Invoice
+  }
+}
+
+package "hospital.model" {
+  abstract class User
+  class Patient
+  class Doctor
+  class Department
+  class UserFactory
+  class Appointment
+  class QueueEntry
+  class MedicalRecord
+  class Prescription
+  class PrescriptionBuilder
+  class Medicine
+  class Invoice
+  class InvoiceItem
+}
+
+' ---------------- relationships ----------------
+UserManager "1" o-- "0..*" User : users
+UserManager "0..1" --> "0..1" User : currentUser
+UserManager ..> UserFactory : <<use>>
+PatientManager "1" o-- "0..*" Patient
+DoctorManager "1" o-- "0..*" Doctor
+DoctorManager "1" o-- "0..*" Department
+AppointmentManager "1" o-- "0..*" Appointment
+QueueManager "1" o-- "0..*" QueueEntry : queue
+QueueManager "1" o-- "0..*" QueueObserver : observers
+QueueManager "1" o-- "1" QueueStrategy : strategy
+RecordManager "1" o-- "0..*" MedicalRecord
+RecordManager "1" o-- "0..*" Prescription
+PharmacyManager "1" o-- "0..*" Medicine
+PharmacyManager ..> InvoiceItem : <<create>>
+BillingManager "1" o-- "0..*" Invoice
+HospitalFacade --> AppointmentManager
+HospitalFacade --> QueueManager
+HospitalFacade --> RecordManager
+HospitalFacade --> PharmacyManager
+HospitalFacade --> BillingManager
+HospitalFacade ..> PrescriptionBuilder
+QueueStrategy <|.. FifoStrategy
+QueueStrategy <|.. PriorityStrategy
+
+note top of HospitalFacade
+  Model classes are shown here by name only,
+  their attributes and methods are in Class Diagram 1.
+  GUI, data (FileManager, HospitalData) and
+  exceptions are in the package diagram.
+end note
+@enduml

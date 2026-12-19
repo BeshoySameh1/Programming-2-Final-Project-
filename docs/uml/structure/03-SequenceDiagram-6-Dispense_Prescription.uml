@@ -1,0 +1,39 @@
+@startuml
+title SD6 - Dispense Prescription (full or partial)
+
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+
+actor Pharmacist as P
+participant ":PharmacyPanel" as PP
+participant ":HospitalFacade" as F
+participant ":PharmacyManager" as PM
+participant "m :\nMedicine" as M
+participant "p :\nPrescription" as Pr
+participant ":BillingManager" as BM
+
+P -> PP : open pending prescription, enter quantities
+PP -> F ++ : dispense(prescriptionId, quantities)
+F -> PM ++ : dispense(p, quantities)
+loop for each item
+  alt quantity > remaining or quantity > stock
+    PM --> F : throw OutOfStockException
+  else ok
+    PM -> M ++ : removeStock(quantity)
+    M --> PM --
+    PM -> PM : item.dispensed += quantity\nadd InvoiceItem(name, quantity x price)
+  end
+end
+PM -> Pr ++ : updateStatus()
+note right
+  all dispensed -> DISPENSED
+  some dispensed -> PARTIALLY_DISPENSED
+end note
+Pr --> PM --
+PM --> F -- : invoiceItems
+F -> BM ++ : addItems(appointment, invoiceItems)
+BM --> F -- : invoice
+F --> PP -- : invoice
+PP -> P : show result and low stock warning
+@enduml

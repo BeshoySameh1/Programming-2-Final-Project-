@@ -1,0 +1,46 @@
+@startuml
+title SD7 - Discount and Payment (Decorator)
+
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+
+actor Accountant as Acc
+participant ":BillingPanel" as BP
+participant ":BillingManager" as BM
+participant "inv :\nInvoice" as I
+participant ":PercentageDiscount" as PD
+
+Acc -> BP : enter discount 10 %
+BP -> BM ++ : applyDiscount(inv, 10)
+alt percent < 0 or > 100, or invoice not UNPAID
+  BM --> BP : throw ValidationException
+else ok
+  BM -> I : discountPercent = 10
+end
+deactivate BM
+
+Acc -> BP : enter amount and method, click Pay
+BP -> BM ++ : recordPayment(inv, amount, method)
+BM -> I ++ : getBalance()
+I -> I ++ : getTotal()
+I -> PD ** : new PercentageDiscount(this, 10)
+I -> PD ++ : getAmount()
+note right
+  Decorator: wraps the invoice
+  and takes 10 % off its amount
+end note
+PD -> I : getAmount()
+PD --> I -- : discounted total
+deactivate I
+I --> BM -- : balance
+alt amount <= 0 or amount > balance
+  BM --> BP : throw ValidationException
+  BP -> Acc : show error message
+else ok
+  BM -> I : addPayment(new Payment(amount, now, method))
+  BM --> BP : done
+  BP -> Acc : show status (PARTIALLY_PAID or PAID)
+end
+deactivate BM
+@enduml

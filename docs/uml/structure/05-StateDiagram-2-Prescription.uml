@@ -1,0 +1,22 @@
+@startuml
+title ST2 - Prescription Lifecycle
+
+skinparam shadowing false
+hide empty description
+
+[*] --> PENDING : build() + addPrescription()\n[at least one item]
+PENDING --> PARTIALLY_DISPENSED : dispense()\n[some items still have remaining quantity]
+PENDING --> DISPENSED : dispense()\n[all items fully dispensed]
+PENDING --> REJECTED : reject(reason)
+PARTIALLY_DISPENSED --> PARTIALLY_DISPENSED : dispense()\n[still remaining]
+PARTIALLY_DISPENSED --> DISPENSED : dispense()\n[remaining = 0 for all items]
+DISPENSED --> [*]
+REJECTED --> [*]
+
+note bottom of PENDING
+  Every dispense() first checks:
+  quantity >= 0, quantity <= remaining,
+  quantity <= stock (else OutOfStockException).
+  If a check fails the status does not change.
+end note
+@enduml

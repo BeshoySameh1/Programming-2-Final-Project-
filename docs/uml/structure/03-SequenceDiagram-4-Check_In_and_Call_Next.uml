@@ -1,0 +1,56 @@
+@startuml
+title SD4 - Check In and Call Next Patient (State, Observer, Strategy)
+
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+
+actor Receptionist as R
+participant ":QueuePanel" as QP
+participant ":HospitalFacade" as F
+participant "a :\nAppointment" as A
+participant ":BookedState" as BS
+participant ":QueueManager" as QM
+participant ":PriorityStrategy" as PS
+actor Doctor as D
+
+== Check in ==
+R -> QP : choose appointment and priority, click Check In
+QP -> F ++ : checkIn(appointmentId, priority)
+F -> A ++ : checkIn()
+A -> BS ++ : checkIn(a)
+BS -> A : setState(new CheckedInState())
+BS --> A --
+A --> F --
+F -> QM ++ : addToQueue(a, priority)
+QM -> QM : queue.add(new QueueEntry(...))
+QM -> QM : notifyObservers()
+QM -> QP : queueUpdated()
+QM --> F -- : entry (token)
+F --> QP --
+QP -> R : show token number
+
+== Call next ==
+D -> QP : click Call Next
+QP -> QM ++ : callNext(doctor)
+QM -> PS ++ : pickNext(waiting)
+note right
+  EMERGENCY first, then URGENT,
+  then NORMAL (oldest first)
+end note
+PS --> QM -- : entry
+QM -> QM : notifyObservers()
+QM --> QP -- : entry
+QP -> D : show patient name and token
+alt patient does not answer
+  D -> QP : click No Response
+  QP -> QM ++ : noResponse(entry)
+  QM -> QM : missedCalls++
+  opt missedCalls = 2
+    QM -> A : markNoShow()
+    QM -> QM : remove(entry)
+  end
+  QM -> QM : notifyObservers()
+  deactivate QM
+end
+@enduml

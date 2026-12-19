@@ -1,3 +1,0 @@
-# departments
-
-Department management screens.
