@@ -49,7 +49,10 @@ package "hospital.model" {
     - startTime : LocalTime
     - endTime : LocalTime
     - slotMinutes : int
+    - active : boolean
     + isWorkingAt(time : LocalDateTime) : boolean
+    + isActive() : boolean
+    + setActive(active : boolean) : void
     + getRole() : Role
     + getScreens() : List<String>
   }
@@ -92,6 +95,7 @@ package "hospital.model" {
     + complete() : void
     + cancel() : void
     + markNoShow() : void
+    + reschedule(newTime : LocalDateTime) : void
     + getStatus() : String
     + setState(state : AppointmentState) : void
   }
@@ -231,6 +235,7 @@ package "hospital.model.state" <<State>> {
     + complete(a : Appointment) : void
     + cancel(a : Appointment) : void
     + markNoShow(a : Appointment) : void
+    + reschedule(a : Appointment, newTime : LocalDateTime) : void
     + {abstract} getName() : String
   }
 
