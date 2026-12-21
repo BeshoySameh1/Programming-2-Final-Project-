@@ -1,5 +1,7 @@
 package com.careflow.manager;
 
+
+import java.util.Collections;
 import com.careflow.exception.InvalidOperationException;
 import com.careflow.exception.ValidationException;
 import com.careflow.model.Appointment;
@@ -61,7 +63,7 @@ public class QueueManager {
         if (doctor == null) throw new ValidationException("A doctor is required.");
         List<QueueEntry> forDoctor = queue.stream()
                 .filter(entry -> entry.getAppointment().getDoctor().getId().equals(doctor.getId()))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
         QueueEntry next = strategy.pickNext(forDoctor);
         if (next == null) return null;
         queue.remove(next);
@@ -104,12 +106,12 @@ public class QueueManager {
         observers.remove(observer);
     }
 
-    public List<QueueEntry> getQueue() { return List.copyOf(queue); }
+    public List<QueueEntry> getQueue() { return Collections.unmodifiableList(new ArrayList<>(queue)); }
 
     /** Current waiting entries, including a patient returned after a missed call. */
     public List<QueueEntry> getWaiting() { return getQueue(); }
 
     private void notifyObservers() {
-        for (QueueObserver observer : List.copyOf(observers)) observer.queueUpdated();
+        for (QueueObserver observer : Collections.unmodifiableList(new ArrayList<>(observers))) observer.queueUpdated();
     }
 }

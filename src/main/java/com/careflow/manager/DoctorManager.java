@@ -1,5 +1,7 @@
 package com.careflow.manager;
 
+
+import java.util.Collections;
 import com.careflow.exception.NotFoundException;
 import com.careflow.exception.ValidationException;
 import com.careflow.model.Department;
@@ -41,7 +43,7 @@ public class DoctorManager {
         return null;
     }
 
-    public List<Department> getDepartments() { return List.copyOf(departments); }
+    public List<Department> getDepartments() { return Collections.unmodifiableList(new ArrayList<>(departments)); }
 
     public Doctor addDoctor(String name, String phone, String username, String password, Department department,
                             String specialty, double fee, LocalTime start, LocalTime end, int slotMinutes) {

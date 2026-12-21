@@ -23,7 +23,7 @@ class PharmacyObserverTest {
         Prescription prescription = new PrescriptionBuilder()
                 .setId("RX-1").setAppointment(appointment)
                 .addItem(new PrescriptionItem(medicine, "1", "daily", 5, 5)).build();
-        PharmacyManager pharmacy = new PharmacyManager(java.util.List.of(medicine));
+        PharmacyManager pharmacy = new PharmacyManager(java.util.Collections.singletonList(medicine));
         AtomicInteger alerts = new AtomicInteger();
         pharmacy.addLowStockObserver(item -> {
             assertEquals("M-1", item.getId());

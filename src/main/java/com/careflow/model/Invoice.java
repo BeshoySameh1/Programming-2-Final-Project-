@@ -20,7 +20,7 @@ public class Invoice implements Billable, Identifiable<String>, Serializable {
     private final LocalDateTime createdAt = LocalDateTime.now();
 
     public Invoice(String id, Appointment appointment) {
-        if (id == null || id.isBlank()) throw new ValidationException("Invoice id is required.");
+        if (id == null || id.trim().isEmpty()) throw new ValidationException("Invoice id is required.");
         if (appointment == null) throw new ValidationException("An invoice must belong to an appointment.");
         this.id = id; this.appointment = appointment;
     }

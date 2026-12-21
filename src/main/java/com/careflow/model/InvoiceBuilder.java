@@ -27,7 +27,7 @@ public class InvoiceBuilder {
     public InvoiceBuilder setDiscountValue(double value) { discountValue = value; return this; }
 
     public Invoice build() {
-        if (id == null || id.isBlank()) throw new ValidationException("Invoice id is required.");
+        if (id == null || id.trim().isEmpty()) throw new ValidationException("Invoice id is required.");
         if (appointment == null) throw new ValidationException("An invoice must belong to an appointment.");
         Invoice invoice = new Invoice(id, appointment);
         for (InvoiceItem item : items) invoice.addItem(item);

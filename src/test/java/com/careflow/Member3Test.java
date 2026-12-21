@@ -33,7 +33,7 @@ class Member3Test {
     }
     @Test void discountAndPartialPayment() {
         Invoice inv = billing.createInvoice(ap);
-        billing.addItems(ap, List.of(new InvoiceItem("Medication", 80)));
+        billing.addItems(ap, java.util.Collections.singletonList(new InvoiceItem("Medication", 80)));
         billing.applyDiscount(inv, 10);
         assertEquals(522, inv.getTotal());
         billing.recordPayment(inv, 200, "Cash");
@@ -75,7 +75,7 @@ class Member3Test {
         assertThrows(ValidationException.class, () -> billing.recordPayment(inv, 1, "Cash"));
         assertThrows(ValidationException.class, () -> inv.addItem(new InvoiceItem("x", 1)));
         assertThrows(ValidationException.class, () -> billing.applyDiscount(inv, 5));
-        assertNotSame(inv, billing.addItems(ap, List.of(new InvoiceItem("Extra", 50))));
+        assertNotSame(inv, billing.addItems(ap, java.util.Collections.singletonList(new InvoiceItem("Extra", 50))));
     }
     @Test void builderRejectsIncompletePrescription() {
         assertThrows(ValidationException.class, () -> new PrescriptionBuilder().setId("X").setAppointment(ap).build());

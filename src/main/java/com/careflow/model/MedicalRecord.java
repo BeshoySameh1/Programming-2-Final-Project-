@@ -23,9 +23,9 @@ public class MedicalRecord implements Serializable {
 
     public MedicalRecord(String id, Appointment appointment, String symptoms, double temperature,
                          String bloodPressure, String diagnosis, String notes) {
-        if (id == null || id.isBlank()) throw new ValidationException("Record id is required.");
+        if (id == null || id.trim().isEmpty()) throw new ValidationException("Record id is required.");
         if (appointment == null) throw new ValidationException("A record must belong to an appointment.");
-        if (diagnosis == null || diagnosis.isBlank()) throw new ValidationException("Diagnosis is required.");
+        if (diagnosis == null || diagnosis.trim().isEmpty()) throw new ValidationException("Diagnosis is required.");
         if (!(temperature >= MIN_TEMP && temperature <= MAX_TEMP))   // also rejects NaN
             throw new ValidationException("Temperature must be between " + MIN_TEMP + " and " + MAX_TEMP + " C.");
         String bp = bloodPressure == null ? "" : bloodPressure.trim();
@@ -39,7 +39,7 @@ public class MedicalRecord implements Serializable {
     }
 
     public void requestTest(String test) {
-        if (test == null || test.isBlank()) throw new ValidationException("Test name is required.");
+        if (test == null || test.trim().isEmpty()) throw new ValidationException("Test name is required.");
         tests.add(test.trim());
     }
 

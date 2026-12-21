@@ -5,3 +5,6 @@
 /data/backups/*
 !/data/backups/README.md
 *.class
+/build/
+/dist/
+/nbproject/private/

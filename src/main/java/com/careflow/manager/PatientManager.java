@@ -1,5 +1,7 @@
 package com.careflow.manager;
 
+
+import java.util.Collections;
 import com.careflow.exception.NotFoundException;
 import com.careflow.exception.ValidationException;
 import com.careflow.model.Patient;
@@ -69,7 +71,7 @@ public class PatientManager {
         return out;
     }
 
-    public List<Patient> getAll() { return List.copyOf(patients); }
+    public List<Patient> getAll() { return Collections.unmodifiableList(new ArrayList<>(patients)); }
 
     public int count() { return patients.size(); }
 

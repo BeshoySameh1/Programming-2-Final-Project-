@@ -1,5 +1,7 @@
 package com.careflow.manager;
 
+
+import java.util.Collections;
 import com.careflow.exception.ValidationException;
 import com.careflow.model.MedicalRecord;
 import com.careflow.model.Patient;
@@ -70,6 +72,6 @@ public class RecordManager {
         return null;
     }
 
-    public List<MedicalRecord> getRecords() { return List.copyOf(records); }
-    public List<Prescription> getPrescriptions() { return List.copyOf(prescriptions); }
+    public List<MedicalRecord> getRecords() { return Collections.unmodifiableList(new ArrayList<>(records)); }
+    public List<Prescription> getPrescriptions() { return Collections.unmodifiableList(new ArrayList<>(prescriptions)); }
 }

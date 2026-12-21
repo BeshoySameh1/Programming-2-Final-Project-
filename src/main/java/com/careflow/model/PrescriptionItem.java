@@ -15,8 +15,8 @@ public class PrescriptionItem implements Serializable {
 
     public PrescriptionItem(Medicine medicine, String dosage, String frequency, int days, int quantity) {
         if (medicine == null) throw new ValidationException("Medicine is required.");
-        if (dosage == null || dosage.isBlank()) throw new ValidationException("Dosage is required.");
-        if (frequency == null || frequency.isBlank()) throw new ValidationException("Frequency is required.");
+        if (dosage == null || dosage.trim().isEmpty()) throw new ValidationException("Dosage is required.");
+        if (frequency == null || frequency.trim().isEmpty()) throw new ValidationException("Frequency is required.");
         if (days <= 0) throw new ValidationException("Duration must be at least 1 day.");
         if (quantity <= 0) throw new ValidationException("Quantity must be at least 1.");
         this.medicine = medicine; this.dosage = dosage.trim(); this.frequency = frequency.trim();

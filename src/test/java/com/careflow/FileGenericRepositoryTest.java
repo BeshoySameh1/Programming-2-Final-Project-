@@ -20,7 +20,7 @@ class FileGenericRepositoryTest {
         repository.save(new Patient("P-1", "Mona Ali"));
 
         assertEquals(1, repository.findAll().size());
-        assertEquals("Mona Ali", new PatientRepository(file).findById("P-1").orElseThrow().getName());
+        assertEquals("Mona Ali", new PatientRepository(file).findById("P-1").get().getName());
         assertTrue(repository.delete("P-1"));
         assertFalse(repository.delete("P-1"));
     }

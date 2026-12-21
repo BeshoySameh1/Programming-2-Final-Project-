@@ -1,5 +1,7 @@
 package com.careflow.manager;
 
+
+import java.util.Collections;
 import com.careflow.exception.ValidationException;
 import com.careflow.model.Appointment;
 import com.careflow.model.Invoice;
@@ -96,7 +98,7 @@ public class BillingManager {
         return null;
     }
 
-    public List<Invoice> getAll() { return List.copyOf(invoices); }
+    public List<Invoice> getAll() { return Collections.unmodifiableList(new ArrayList<>(invoices)); }
 
     private Invoice newInvoice(Appointment a) {
         Invoice inv = new InvoiceBuilder()

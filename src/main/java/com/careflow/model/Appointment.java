@@ -22,7 +22,7 @@ public class Appointment implements Identifiable<String>, Serializable {
     }
 
     public Appointment(String id, Patient patient, Doctor doctor, LocalDateTime dateTime) {
-        if (id == null || id.isBlank()) throw new ValidationException("Appointment id is required.");
+        if (id == null || id.trim().isEmpty()) throw new ValidationException("Appointment id is required.");
         if (patient == null) throw new ValidationException("A patient is required.");
         if (doctor == null) throw new ValidationException("A doctor is required.");
         if (dateTime == null) throw new ValidationException("Appointment time is required.");

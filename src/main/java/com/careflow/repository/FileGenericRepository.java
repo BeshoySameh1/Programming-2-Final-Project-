@@ -1,5 +1,7 @@
 package com.careflow.repository;
 
+
+import java.util.Collections;
 import com.careflow.data.FileManager;
 import com.careflow.exception.DataException;
 import com.careflow.exception.ValidationException;
@@ -33,7 +35,7 @@ public abstract class FileGenericRepository<T extends Identifiable<ID> & Seriali
         return Optional.empty();
     }
 
-    @Override public synchronized List<T> findAll() { return List.copyOf(entities); }
+    @Override public synchronized List<T> findAll() { return Collections.unmodifiableList(new ArrayList<>(entities)); }
 
     @Override public synchronized void save(T entity) {
         if (entity == null || entity.getId() == null) throw new ValidationException("Entity and id are required.");

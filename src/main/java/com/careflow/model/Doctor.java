@@ -1,5 +1,9 @@
 package com.careflow.model;
 
+
+
+import java.util.Arrays;
+import java.util.Collections;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
@@ -7,7 +11,7 @@ import java.util.List;
 public class Doctor extends User {
     private static final long serialVersionUID = 1L;
     private static final List<String> SCREENS =
-            List.of("Overview", "Patient Queue", "Consultations", "Appointments", "Patients");
+            Collections.unmodifiableList(Arrays.asList("Overview", "Patient Queue", "Consultations", "Appointments", "Patients"));
 
     private String specialty = "General";
     private Department department;

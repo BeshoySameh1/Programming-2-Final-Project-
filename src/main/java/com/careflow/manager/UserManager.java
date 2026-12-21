@@ -1,5 +1,7 @@
 package com.careflow.manager;
 
+
+import java.util.Collections;
 import com.careflow.exception.AccessDeniedException;
 import com.careflow.exception.NotFoundException;
 import com.careflow.exception.ValidationException;
@@ -91,7 +93,7 @@ public class UserManager {
         return null;
     }
 
-    public List<User> getUsers() { return List.copyOf(users); }
+    public List<User> getUsers() { return Collections.unmodifiableList(new ArrayList<>(users)); }
 
     public List<User> getUsers(Role role) {
         List<User> out = new ArrayList<>();

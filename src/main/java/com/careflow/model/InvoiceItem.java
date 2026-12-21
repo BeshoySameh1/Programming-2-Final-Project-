@@ -9,7 +9,7 @@ public class InvoiceItem implements Serializable {
     private final double amount;
 
     public InvoiceItem(String description, double amount) {
-        if (description == null || description.isBlank()) throw new ValidationException("Item description is required.");
+        if (description == null || description.trim().isEmpty()) throw new ValidationException("Item description is required.");
         if (amount < 0 || Double.isNaN(amount) || Double.isInfinite(amount))
             throw new ValidationException("Item amount must be zero or more.");
         this.description = description.trim(); this.amount = amount;

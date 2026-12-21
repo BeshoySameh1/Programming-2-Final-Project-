@@ -279,7 +279,7 @@ class Member1Test {
         }
         @Test void loadingGarbageThrowsDataException() throws IOException {
             Files.createDirectories(store.getFile().getParent());
-            Files.writeString(store.getFile(), "this is not a java object stream");
+            Files.write(store.getFile(), "this is not a java object stream".getBytes(java.nio.charset.StandardCharsets.UTF_8));
             assertThrows(DataException.class, () -> store.load());
         }
         @Test void saveKeepsPreviousVersionAsBackup() {
@@ -310,7 +310,7 @@ class Member1Test {
             d.getPatients().add(new Patient("P-1", "Kept"));
             store.save(d);
             store.save(d);
-            Files.writeString(store.getFile(), "corrupt");
+            Files.write(store.getFile(), "corrupt".getBytes(java.nio.charset.StandardCharsets.UTF_8));
             HospitalDataLoader.Result r = HospitalDataLoader.loadOrCreate(store);
             assertTrue(r.hasWarning());
             assertEquals(1, r.getData().getPatients().size());
@@ -318,7 +318,7 @@ class Member1Test {
         }
         @Test void damagedFileWithoutBackupStartsWithSampleDataAndKeepsTheBadFile() throws IOException {
             Files.createDirectories(store.getFile().getParent());
-            Files.writeString(store.getFile(), "corrupt");
+            Files.write(store.getFile(), "corrupt".getBytes(java.nio.charset.StandardCharsets.UTF_8));
             HospitalDataLoader.Result r = HospitalDataLoader.loadOrCreate(store);
             assertTrue(r.hasWarning());
             assertFalse(r.getData().getUsers().isEmpty());
@@ -429,7 +429,7 @@ class Member1Test {
             assertEquals(1, store.load().getRecords().size());
         }
         @Test void saveFailureUndoesTheChangeInMemory() {
-            FileManager<HospitalData> failing = new FileManager<>(tmp.resolve("x.dat"), HospitalData.class) {
+            FileManager<HospitalData> failing = new FileManager<HospitalData>(tmp.resolve("x.dat"), HospitalData.class) {
                 @Override public void save(HospitalData data) { throw new DataException("disk is full"); }
             };
             HospitalFacade g = new HospitalFacade(failing, SampleData.create());

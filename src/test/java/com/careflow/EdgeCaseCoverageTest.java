@@ -106,7 +106,7 @@ class EdgeCaseCoverageTest {
         Appointment appointment = new Appointment("A-1", new Patient("P-1", "Mona"),
                 new Doctor("D-1", "Dr Test", 300));
         Invoice invoice = new Invoice("INV-1", appointment);
-        BillingManager billing = new BillingManager(new ArrayList<>(List.of(invoice)));
+        BillingManager billing = new BillingManager(new ArrayList<>(java.util.Collections.singletonList(invoice)));
 
         assertEquals(0, invoice.getTotal());
         assertEquals(0, invoice.getBalance());
@@ -123,7 +123,7 @@ class EdgeCaseCoverageTest {
                         new Doctor("D-1", "Dr Test", 300)))
                 .addItem(new PrescriptionItem(detached, "1", "daily", 2, 2))
                 .build();
-        PharmacyManager pharmacy = new PharmacyManager(new ArrayList<>(List.of(stocked)));
+        PharmacyManager pharmacy = new PharmacyManager(new ArrayList<>(java.util.Collections.singletonList(stocked)));
 
         assertThrows(ValidationException.class, () -> pharmacy.dispense(prescription, new int[] {1}));
         assertEquals(10, stocked.getStock());
@@ -135,7 +135,7 @@ class EdgeCaseCoverageTest {
         HospitalData data = SampleData.create();
         Patient patient = new Patient("P-1", "Mona");
         Doctor doctor = (Doctor) data.getUsers().stream()
-                .filter(user -> user.getId().equals("D-001")).findFirst().orElseThrow();
+                .filter(user -> user.getId().equals("D-001")).findFirst().get();
         Medicine medicine = data.getMedicines().get(0);
         Appointment appointment = new Appointment("A-1", patient, doctor, LocalDateTime.now().plusDays(1));
         Prescription prescription = new PrescriptionBuilder()
@@ -145,7 +145,7 @@ class EdgeCaseCoverageTest {
         data.getAppointments().add(appointment);
         data.getPrescriptions().add(prescription);
         int originalStock = medicine.getStock();
-        FileManager<HospitalData> failingStore = new FileManager<>(temp.resolve("fail.dat"), HospitalData.class) {
+        FileManager<HospitalData> failingStore = new FileManager<HospitalData>(temp.resolve("fail.dat"), HospitalData.class) {
             @Override public void save(HospitalData value) { throw new DataException("disk failure"); }
         };
         HospitalManagementFacade facade = new HospitalManagementFacade(failingStore, data);
@@ -188,7 +188,7 @@ class EdgeCaseCoverageTest {
         HospitalManagementFacade facade = new HospitalManagementFacade(
                 new FileManager<>(temp.resolve("concurrent.dat"), HospitalData.class), SampleData.create());
         facade.login("admin", "admin123");
-        var executor = Executors.newFixedThreadPool(8);
+        java.util.concurrent.ExecutorService executor = Executors.newFixedThreadPool(8);
         try {
             List<Callable<Patient>> tasks = new ArrayList<>();
             for (int i = 0; i < 24; i++) {
@@ -196,9 +196,9 @@ class EdgeCaseCoverageTest {
                 tasks.add(() -> facade.registerPatient("Patient " + (char) ('A' + n), String.format("010%08d", n),
                         "F", "Alexandria", LocalDate.now().minusYears(30), "Contact", "01112345678"));
             }
-            var results = executor.invokeAll(tasks);
+            List<java.util.concurrent.Future<Patient>> results = executor.invokeAll(tasks);
             List<String> ids = new ArrayList<>();
-            for (var result : results) ids.add(result.get().getId());
+            for (java.util.concurrent.Future<Patient> result : results) ids.add(result.get().getId());
             assertEquals(24, facade.getPatientManager().count());
             assertEquals(24, ids.stream().distinct().count());
             assertEquals(24, facade.getPatientManager().getAll().stream().map(Patient::getId).distinct().count());

@@ -1,5 +1,7 @@
 package com.careflow.manager;
 
+
+import java.util.Collections;
 import com.careflow.exception.OutOfStockException;
 import com.careflow.exception.ValidationException;
 import com.careflow.model.InvoiceItem;
@@ -53,7 +55,7 @@ public class PharmacyManager {
         return out;
     }
 
-    public List<Medicine> getAll() { return List.copyOf(medicines); }
+    public List<Medicine> getAll() { return Collections.unmodifiableList(new ArrayList<>(medicines)); }
 
     public void addLowStockObserver(PharmacyLowStockObserver observer) {
         if (observer == null) throw new ValidationException("Pharmacy observer is required.");
@@ -119,7 +121,7 @@ public class PharmacyManager {
     }
 
     private void notifyLowStock(Medicine medicine) {
-        for (PharmacyLowStockObserver observer : List.copyOf(lowStockObservers))
+        for (PharmacyLowStockObserver observer : Collections.unmodifiableList(new ArrayList<>(lowStockObservers)))
             observer.lowStockReached(medicine);
     }
 }

@@ -59,7 +59,7 @@ src/test/java/com/careflow
 
 ## Validation
 
-- Main sources compiled with `javac --release 17`.
+- Main and test sources compiled on JDK 8, matching the NetBeans project settings.
 - JUnit Platform Console 1.11.4 ran 108 tests: 108 passed, 0 failed.
 - Coverage includes roles/login, patient and doctor validation, appointment states and shift boundaries, queue strategies and missed calls, persistence backup/recovery/rollback, records and prescriptions, exact stock depletion and low-stock notification, billing/payment edges, generic repository CRUD/reload, empty results, concurrent facade operations and dispense rollback after persistence failure.
 

@@ -2,7 +2,7 @@
 
 ## Run performed
 
-The complete source and test tree compiled for the Java 17 target with JDK 27. JUnit Platform Console 1.11.4 ran all discovered test classes.
+The complete source and test tree compiled with JDK 8. JUnit Platform Console 1.11.4 ran all discovered test classes.
 
 ```text
 108 tests found

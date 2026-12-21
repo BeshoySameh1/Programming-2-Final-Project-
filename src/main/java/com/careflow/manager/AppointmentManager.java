@@ -1,5 +1,7 @@
 package com.careflow.manager;
 
+
+import java.util.Collections;
 import com.careflow.exception.InvalidOperationException;
 import com.careflow.exception.NotFoundException;
 import com.careflow.exception.ValidationException;
@@ -76,7 +78,7 @@ public class AppointmentManager {
     }
 
     public List<Appointment> getAppointments() {
-        return List.copyOf(appointments);
+        return Collections.unmodifiableList(new ArrayList<>(appointments));
     }
 
     /** Compatibility accessor used by reporting and persistence-facing services. */

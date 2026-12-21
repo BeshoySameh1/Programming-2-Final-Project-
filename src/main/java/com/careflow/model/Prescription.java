@@ -49,7 +49,7 @@ public class Prescription implements Identifiable<String>, Serializable {
     public void reject(String reason) {
         if (status != PrescriptionStatus.PENDING)
             throw new ValidationException("Only a pending prescription can be rejected (status: " + status + ").");
-        if (reason == null || reason.isBlank())
+        if (reason == null || reason.trim().isEmpty())
             throw new ValidationException("A rejection reason is required.");
         status = PrescriptionStatus.REJECTED;
         rejectReason = reason.trim();

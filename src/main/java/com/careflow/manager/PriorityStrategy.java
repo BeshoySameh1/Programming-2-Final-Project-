@@ -18,10 +18,10 @@ public class PriorityStrategy implements QueueStrategy {
     }
 
     private int rank(Priority priority) {
-        return switch (priority) {
-            case EMERGENCY -> 0;
-            case URGENT -> 1;
-            case NORMAL -> 2;
-        };
+        switch (priority) {
+            case EMERGENCY: return 0;
+            case URGENT: return 1;
+            default: return 2;
+        }
     }
 }

@@ -4,8 +4,8 @@ CareFlow is a Java Swing hospital management project. The repository now combine
 
 ## Requirements
 
-- JDK 17 or newer
-- Maven 3.8 or newer
+- JDK 8 or newer
+- Apache NetBeans, or Maven 3.8 or newer
 
 ## Build and run
 
@@ -16,6 +16,7 @@ java -cp target/classes com.careflow.Main
 ```
 
 On Windows, run `run.bat`. On macOS or Linux, run `./run.sh`.
+To build and run on Windows without Maven, use `run-no-maven.bat`. To open the Ant project in NetBeans, open this repository folder.
 
 ## Current scope
 

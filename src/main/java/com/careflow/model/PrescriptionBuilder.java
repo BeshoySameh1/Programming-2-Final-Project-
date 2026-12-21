@@ -26,7 +26,7 @@ public class PrescriptionBuilder {
     public boolean hasItems() { return !items.isEmpty(); }
 
     public Prescription build() {
-        if (id == null || id.isBlank()) throw new ValidationException("Prescription id is required.");
+        if (id == null || id.trim().isEmpty()) throw new ValidationException("Prescription id is required.");
         if (appointment == null) throw new ValidationException("Prescription must belong to an appointment.");
         if (items.isEmpty()) throw new ValidationException("A prescription needs at least one medication.");
         return new Prescription(id, appointment, items);

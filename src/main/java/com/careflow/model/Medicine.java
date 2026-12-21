@@ -14,8 +14,8 @@ public class Medicine implements Identifiable<String>, Serializable {
     private int minStock;
 
     public Medicine(String id, String name, double price, int stock, int minStock) {
-        if (id == null || id.isBlank()) throw new ValidationException("Medicine id is required.");
-        if (name == null || name.isBlank()) throw new ValidationException("Medicine name is required.");
+        if (id == null || id.trim().isEmpty()) throw new ValidationException("Medicine id is required.");
+        if (name == null || name.trim().isEmpty()) throw new ValidationException("Medicine name is required.");
         if (price < 0 || Double.isNaN(price)) throw new ValidationException("Price cannot be negative.");
         if (stock < 0) throw new ValidationException("Stock cannot be negative.");
         if (minStock < 0) throw new ValidationException("Reorder level cannot be negative.");
