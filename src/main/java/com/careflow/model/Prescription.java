@@ -6,7 +6,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Created only through PrescriptionBuilder (constructor is package-private). */
+/**
+ * Created only through PrescriptionBuilder (constructor is package-private).
+ * Pattern tag: Builder (Creational) - Product
+ */
 public class Prescription implements Identifiable<String>, Serializable {
     private static final long serialVersionUID = 1L;
 

@@ -17,7 +17,10 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Books appointments and keeps the list used to check doctor time slots. */
+/**
+ * Books appointments and keeps the list used to check doctor time slots.
+ * Pattern tag: Facade (Structural) - Subsystem class
+ */
 public class AppointmentManager {
     private final List<Appointment> appointments;
 

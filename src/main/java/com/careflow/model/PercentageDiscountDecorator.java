@@ -2,7 +2,10 @@ package com.careflow.model;
 
 import com.careflow.exception.ValidationException;
 
-/** Structural pattern: Decorator. Adds a percentage reduction without changing invoice subclasses. */
+/**
+ * Structural pattern: Decorator. Adds a percentage reduction without changing invoice subclasses.
+ * Pattern tag: Decorator (Structural) - Concrete Decorator
+ */
 public class PercentageDiscountDecorator extends DiscountDecorator {
     private final double percent;
 

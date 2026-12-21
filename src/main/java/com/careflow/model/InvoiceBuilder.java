@@ -8,6 +8,8 @@ import java.util.List;
  * Creational pattern: Builder.
  * Problem: invoices may include a consultation, multiple medicines and optional discounts.
  * Choice: fluent assembly keeps those optional steps out of a long constructor; it costs one builder type.
+ *
+ * Pattern tag: Builder (Creational) - Builder
  */
 public class InvoiceBuilder {
     private String id;

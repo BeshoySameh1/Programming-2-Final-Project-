@@ -41,6 +41,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
+/**
+ * Pattern tag: Facade (Structural) - Facade (base, runs every operation as one undoable unit)
+ * Pattern tag: Memento (Behavioral) - Caretaker (takes and restores Snapshot)
+ */
 public class HospitalFacade {
     private final FileManager<HospitalData> store;
     private final List<QueueObserver> queueObservers = new ArrayList<>();

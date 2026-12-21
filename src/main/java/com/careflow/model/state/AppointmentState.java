@@ -9,6 +9,8 @@ import java.time.LocalDateTime;
  * Behavioral pattern: State.
  * Problem: appointment actions are legal only at specific points in the visit lifecycle.
  * Choice: each state owns its transitions so invalid actions fail at the domain boundary; there are several small state types.
+ *
+ * Pattern tag: State (Behavioral) - State (abstract)
  */
 public abstract class AppointmentState implements Serializable {
     private static final long serialVersionUID = 1L;

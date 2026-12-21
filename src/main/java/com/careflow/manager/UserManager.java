@@ -12,6 +12,9 @@ import com.careflow.model.UserFactory;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Pattern tag: Facade (Structural) - Subsystem class
+ */
 public class UserManager {
     private final List<User> users;
     private User currentUser;

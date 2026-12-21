@@ -6,6 +6,8 @@ import com.careflow.exception.ValidationException;
  * Creational pattern: Factory Method.
  * Problem: account workflows need a role-specific User without constructing role subclasses in the UI.
  * Choice: one factory centralizes role construction and keeps callers role-agnostic; adding a role updates this switch.
+ *
+ * Pattern tag: Factory Method (Creational) - Creator (static factory method)
  */
 public final class UserFactory {
     private UserFactory() { }

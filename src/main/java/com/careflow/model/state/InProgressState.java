@@ -2,7 +2,10 @@ package com.careflow.model.state;
 
 import com.careflow.model.Appointment;
 
-/** State implementation: permits completing the consultation and prevents cancellation or rescheduling. */
+/**
+ * State implementation: permits completing the consultation and prevents cancellation or rescheduling.
+ * Pattern tag: State (Behavioral) - Concrete State
+ */
 public class InProgressState extends AppointmentState {
     private static final long serialVersionUID = 1L;
 

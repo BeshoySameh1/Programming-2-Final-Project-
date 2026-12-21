@@ -8,6 +8,9 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
+/**
+ * Pattern tag: Factory Method (Creational) - Concrete Product
+ */
 public class Doctor extends User {
     private static final long serialVersionUID = 1L;
     private static final List<String> SCREENS =

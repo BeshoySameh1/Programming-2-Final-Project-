@@ -2,6 +2,9 @@ package com.careflow.model;
 
 import com.careflow.exception.ValidationException;
 
+/**
+ * Pattern tag: Decorator (Structural) - Concrete Decorator
+ */
 public class PercentageDiscount extends DiscountDecorator {
     private final double percent;
 

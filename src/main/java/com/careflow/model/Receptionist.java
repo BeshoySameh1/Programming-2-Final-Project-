@@ -6,6 +6,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Pattern tag: Factory Method (Creational) - Concrete Product
+ */
 public class Receptionist extends User {
     private static final long serialVersionUID = 1L;
     private static final List<String> SCREENS = Collections.unmodifiableList(Arrays.asList("Overview", "Patients", "Appointments", "Patient Queue"));

@@ -13,6 +13,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Pattern tag: Observer (Behavioral) - Subject
+ * Pattern tag: Facade (Structural) - Subsystem class
+ */
 public class PharmacyManager {
     private final List<Medicine> medicines;
     private final List<PharmacyLowStockObserver> lowStockObservers = new ArrayList<>();

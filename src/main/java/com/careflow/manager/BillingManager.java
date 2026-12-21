@@ -15,6 +15,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Pattern tag: Facade (Structural) - Subsystem class
+ */
 public class BillingManager {
     private final List<Invoice> invoices;
 

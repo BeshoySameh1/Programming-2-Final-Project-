@@ -13,6 +13,9 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Pattern tag: Facade (Structural) - Subsystem class
+ */
 public class DoctorManager {
     private final UserManager users;
     private final List<Department> departments;

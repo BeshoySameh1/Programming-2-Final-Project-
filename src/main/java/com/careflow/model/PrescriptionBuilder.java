@@ -8,6 +8,8 @@ import java.util.List;
  * Creational pattern: Builder.
  * Problem: prescription lines and appointment details are optional while a form is being assembled.
  * Choice: fluent assembly validates once in build(); the trade-off is one extra builder type.
+ *
+ * Pattern tag: Builder (Creational) - Builder
  */
 public class PrescriptionBuilder {
     private String id;

@@ -4,7 +4,10 @@ import com.careflow.exception.ValidationException;
 import com.careflow.model.Appointment;
 import java.time.LocalDateTime;
 
-/** State implementation: permits check-in, cancellation, no-show and validated rescheduling while booked. */
+/**
+ * State implementation: permits check-in, cancellation, no-show and validated rescheduling while booked.
+ * Pattern tag: State (Behavioral) - Concrete State
+ */
 public class BookedState extends AppointmentState {
     private static final long serialVersionUID = 1L;
 

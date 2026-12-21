@@ -6,7 +6,10 @@ import com.careflow.model.state.BookedState;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/** One booking between a patient and a doctor. Its state controls valid actions. */
+/**
+ * One booking between a patient and a doctor. Its state controls valid actions.
+ * Pattern tag: State (Behavioral) - Context
+ */
 public class Appointment implements Identifiable<String>, Serializable {
     private static final long serialVersionUID = 1L;
 

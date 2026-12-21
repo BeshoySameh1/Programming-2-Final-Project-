@@ -13,7 +13,12 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Manages the waiting list and tells observers when it changes. */
+/**
+ * Manages the waiting list and tells observers when it changes.
+ * Pattern tag: Strategy (Behavioral) - Context
+ * Pattern tag: Observer (Behavioral) - Subject
+ * Pattern tag: Facade (Structural) - Subsystem class
+ */
 public class QueueManager {
     private static final int MAX_MISSED_CALLS = 2;
 

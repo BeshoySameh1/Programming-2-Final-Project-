@@ -2,7 +2,10 @@ package com.careflow.model;
 
 import com.careflow.exception.ValidationException;
 
-/** Structural pattern: Decorator. Adds a fixed reduction while preserving the Billable interface. */
+/**
+ * Structural pattern: Decorator. Adds a fixed reduction while preserving the Billable interface.
+ * Pattern tag: Decorator (Structural) - Concrete Decorator
+ */
 public class FixedDiscountDecorator extends DiscountDecorator {
     private final double value;
 

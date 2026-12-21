@@ -7,6 +7,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Pattern tag: Builder (Creational) - Product
+ * Pattern tag: Decorator (Structural) - Concrete Component
+ */
 public class Invoice implements Billable, Identifiable<String>, Serializable {
     private static final long serialVersionUID = 1L;
     private static final double EPS = 0.005;

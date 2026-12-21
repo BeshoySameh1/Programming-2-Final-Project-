@@ -7,6 +7,9 @@ import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.List;
 
+/**
+ * Pattern tag: Factory Method (Creational) - Product (abstract)
+ */
 public abstract class User extends Person {
     private static final long serialVersionUID = 1L;
 

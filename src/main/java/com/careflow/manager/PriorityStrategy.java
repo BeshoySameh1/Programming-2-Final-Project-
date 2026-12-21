@@ -4,7 +4,10 @@ import com.careflow.model.Priority;
 import com.careflow.model.QueueEntry;
 import java.util.List;
 
-/** Strategy implementation: chooses Emergency, Urgent, then Normal, preserving order within a group. */
+/**
+ * Strategy implementation: chooses Emergency, Urgent, then Normal, preserving order within a group.
+ * Pattern tag: Strategy (Behavioral) - Concrete Strategy
+ */
 public class PriorityStrategy implements QueueStrategy {
     @Override public QueueEntry pickNext(List<QueueEntry> waiting) {
         if (waiting == null || waiting.isEmpty()) return null;

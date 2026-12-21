@@ -10,6 +10,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Pattern tag: Facade (Structural) - Subsystem class
+ */
 public class PatientManager {
     private final List<Patient> patients;
 

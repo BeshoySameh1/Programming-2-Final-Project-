@@ -2,6 +2,9 @@ package com.careflow.data;
 
 import java.io.Serializable;
 
+/**
+ * Pattern tag: Memento (Behavioral) - Memento
+ */
 public final class Snapshot<T extends Serializable> {
     private final byte[] bytes;
     private final Class<T> type;
