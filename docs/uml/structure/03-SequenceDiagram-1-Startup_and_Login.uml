@@ -15,7 +15,7 @@ participant ":MainFrame" as MainF
 
 == Startup ==
 Main -> FM ++ : load()
-alt hospital.dat exists
+alt com.careflow.dat exists
   FM -> FM : read HospitalData from file
 else first run or file cannot be read
   FM -> FM : create sample data (admin user, departments)

@@ -7,7 +7,7 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 hide empty members
 
-package "hospital.model" {
+package "com.careflow.model" {
 
   abstract class Person {
     - id : String
@@ -227,7 +227,7 @@ package "hospital.model" {
   }
 }
 
-package "hospital.model.state" <<State>> {
+package "com.careflow.model.state" <<State>> {
 
   abstract class AppointmentState {
     + checkIn(a : Appointment) : void

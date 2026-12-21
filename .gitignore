@@ -1,5 +1,6 @@
 /target/
 /out/
+/out*/
 /data/hospital.dat
 /data/backups/*
 !/data/backups/README.md

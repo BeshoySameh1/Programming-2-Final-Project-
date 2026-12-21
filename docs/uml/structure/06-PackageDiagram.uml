@@ -9,31 +9,31 @@ package "hospital" as MAIN {
   class Main
 }
 
-package "hospital.gui" as GUI {
+package "com.careflow.gui" as GUI {
   class "LoginFrame, MainFrame,\nPatientPanel, AppointmentPanel,\nQueuePanel, ConsultationPanel,\nPharmacyPanel, BillingPanel,\nUserPanel, ReportPanel" as Panels
 }
 
-package "hospital.facade" as FACADE {
+package "com.careflow.facade" as FACADE {
   class HospitalFacade
 }
 
-package "hospital.manager" as MANAGER {
+package "com.careflow.manager" as MANAGER {
   class "UserManager, PatientManager,\nDoctorManager, AppointmentManager,\nQueueManager, RecordManager,\nPharmacyManager, BillingManager,\nQueueObserver, QueueStrategy,\nFifoStrategy, PriorityStrategy" as Managers
 }
 
-package "hospital.model" as MODEL {
+package "com.careflow.model" as MODEL {
   class "Person, Patient, User + 5 roles,\nUserFactory, Department,\nAppointment, QueueEntry,\nMedicalRecord, Prescription,\nPrescriptionItem, PrescriptionBuilder,\nMedicine, Billable, Invoice,\nInvoiceItem, Payment, DiscountDecorator,\nPercentageDiscount, FixedDiscount, enums" as Models
 }
 
-package "hospital.model.state" as STATE {
+package "com.careflow.model.state" as STATE {
   class "AppointmentState + 6 states" as States
 }
 
-package "hospital.data" as DATA {
+package "com.careflow.data" as DATA {
   class "FileManager<T>, HospitalData" as Files
 }
 
-package "hospital.exception" as EXC {
+package "com.careflow.exception" as EXC {
   class "HospitalException,\nValidationException,\nNotFoundException,\nInvalidOperationException,\nAccessDeniedException,\nOutOfStockException,\nDataException" as Exceptions
 }
 

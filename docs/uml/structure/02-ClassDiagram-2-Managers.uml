@@ -7,7 +7,7 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 hide empty members
 
-package "hospital.manager" {
+package "com.careflow.manager" {
 
   class UserManager {
     - users : List<User>
@@ -98,7 +98,7 @@ package "hospital.manager" {
   }
 }
 
-package "hospital.facade" {
+package "com.careflow.facade" {
   class HospitalFacade <<Facade>> {
     - appointments : AppointmentManager
     - queue : QueueManager
@@ -111,7 +111,7 @@ package "hospital.facade" {
   }
 }
 
-package "hospital.model" {
+package "com.careflow.model" {
   abstract class User
   class Patient
   class Doctor
